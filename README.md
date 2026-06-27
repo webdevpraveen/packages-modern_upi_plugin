@@ -1,16 +1,26 @@
-# 💸 Modern UPI Plugin
+#  Modern UPI Plugin
 
 A robust and modern Flutter plugin for Android that seamlessly integrates with India's Unified Payments Interface (UPI). 
 
 This plugin triggers a deep intent to launch *any* installed UPI application on the user's device (e.g., Google Pay, PhonePe, Paytm, BHIM) and captures the exact transaction status via `onActivityResult` callbacks.
 
-## ✨ Features
-- 🚀 **Universal Compatibility:** Works with any standard UPI app installed on the user's device via `upi://pay` intent.
-- 🔐 **Secure Status Callbacks:** Captures the exact transaction response (`SUCCESS`, `SUBMITTED`, `FAILED`, `CANCELLED`).
-- ⚡ **Lightweight & Fast:** Uses pure Kotlin on the native side for instantaneous payment launching without bloat.
-- 🛠 **Exception Handling:** Gracefully handles edge cases like "No UPI app installed" or "ActivityNotFound".
+## Why another UPI Plugin?
 
-## 📦 Installation
+While building our financial apps, we tried using existing UPI plugins available on `pub.dev` (like `upi_india`, `upi_pay`, etc.). However, we ran into several critical issues that broke the payment flow on modern Android devices. We built **Modern UPI Plugin** from scratch to solve these exact problems.
+
+| Feature / Issue | Existing Legacy Plugins | Modern UPI Plugin |
+| :--- | :--- | :--- |
+| **Android 11+ Support** | ❌ Fails to launch UPI apps due to new `package visibility` restrictions. | ✅ Fully supports API 30+ intents with modern `<queries>` configuration. |
+| **Codebase** | ❌ Written in deprecated Java with Legacy Flutter v1 embedding. | ✅ Written in 100% Modern Kotlin using the latest Flutter v2 embedding. |
+| **Callback Reliability** | ❌ Frequently returns null or crashes when returning from the UPI app. | ✅ Uses robust `PluginRegistry.ActivityResultListener` to securely capture payment states. |
+| **Maintenance** | ❌ Abandoned for 3+ years; incompatible with newer Gradle versions. | ✅ Actively maintained, Null-Safe, and built for modern Flutter sdks. |
+##  Features
+- **Universal Compatibility:** Works with any standard UPI app installed on the user's device via `upi://pay` intent.
+- **Secure Status Callbacks:** Captures the exact transaction response (`SUCCESS`, `SUBMITTED`, `FAILED`, `CANCELLED`).
+- **Lightweight & Fast:** Uses pure Kotlin on the native side for instantaneous payment launching without bloat.
+- **Exception Handling:** Gracefully handles edge cases like "No UPI app installed" or "ActivityNotFound".
+
+## Installation
 
 To use this plugin directly from GitHub, add it to your `pubspec.yaml`:
 
@@ -21,7 +31,7 @@ dependencies:
       url: https://github.com/webdevpraveen/modern_upi_plugin.git
 ```
 
-## ⚙️ Setup (Android)
+## Setup (Android)
 
 In order for Android 11 (API level 30) and above to successfully query and launch UPI applications, you **must** declare package visibility in your app's `android/app/src/main/AndroidManifest.xml`:
 
@@ -41,7 +51,7 @@ In order for Android 11 (API level 30) and above to successfully query and launc
 </manifest>
 ```
 
-## 💻 Usage
+## Usage
 
 Import the plugin and initiate a transaction:
 
@@ -80,9 +90,5 @@ void initiatePayment() async {
 }
 ```
 
-## 🤝 Contributing
+## Contributing
 Feel free to open issues or submit Pull Requests if you'd like to extend support (e.g., iOS support) or improve functionality!
-
-<div align="center">
-  Built with ❤️ by WebDevPraveen
-</div>
