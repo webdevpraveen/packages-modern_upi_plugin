@@ -101,3 +101,6 @@ void initiatePayment() async {
 
 ## Contributing
 Feel free to open issues or submit Pull Requests if you'd like to extend support (e.g., iOS support) or improve functionality!
+
+## Acknowledgements / Credits
+Special thanks to the original [**`upi_india`**](https://pub.dev/packages/upi_india) package from pub.dev. We originally used it in our apps, and it served as a great inspiration for the Dart interface design before we completely rewrote the native implementation in modern Kotlin to support Android 11+ intent restrictions.
