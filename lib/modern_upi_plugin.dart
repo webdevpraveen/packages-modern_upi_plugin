@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names, curly_braces_in_flow_control_structures
+
 import 'modern_upi_plugin_platform_interface.dart';
 
 enum UpiPaymentStatus { SUCCESS, SUBMITTED_SUCCESS, FAILURE, nullResponse }
@@ -11,12 +13,12 @@ class UpiResponse {
   final String rawResponse;
 
   UpiResponse(String responseString)
-      : rawResponse = responseString,
-        transactionId = _extractValue(responseString, 'txnId'),
-        responseCode = _extractValue(responseString, 'responseCode'),
-        approvalRefNo = _extractValue(responseString, 'ApprovalRefNo'),
-        status = _parseStatus(_extractValue(responseString, 'Status')),
-        transactionRefId = _extractValue(responseString, 'txnRef');
+    : rawResponse = responseString,
+      transactionId = _extractValue(responseString, 'txnId'),
+      responseCode = _extractValue(responseString, 'responseCode'),
+      approvalRefNo = _extractValue(responseString, 'ApprovalRefNo'),
+      status = _parseStatus(_extractValue(responseString, 'Status')),
+      transactionRefId = _extractValue(responseString, 'txnRef');
 
   static String _extractValue(String response, String key) {
     try {
@@ -33,7 +35,8 @@ class UpiResponse {
   static UpiPaymentStatus _parseStatus(String statusStr) {
     if (statusStr.toUpperCase() == 'SUCCESS') return UpiPaymentStatus.SUCCESS;
     if (statusStr.toUpperCase() == 'FAILURE') return UpiPaymentStatus.FAILURE;
-    if (statusStr.toUpperCase() == 'SUBMITTED') return UpiPaymentStatus.SUBMITTED_SUCCESS;
+    if (statusStr.toUpperCase() == 'SUBMITTED')
+      return UpiPaymentStatus.SUBMITTED_SUCCESS;
     return UpiPaymentStatus.nullResponse;
   }
 }

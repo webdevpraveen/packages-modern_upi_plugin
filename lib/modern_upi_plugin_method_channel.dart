@@ -15,17 +15,15 @@ class MethodChannelModernUpiPlugin extends ModernUpiPluginPlatform {
     String? transactionNote,
     required double amount,
   }) async {
-    final response = await methodChannel.invokeMethod<String>(
-      'startTransaction',
-      {
-        'app': app,
-        'receiverUpiId': receiverUpiId,
-        'receiverName': receiverName,
-        'transactionRefId': transactionRefId,
-        'transactionNote': transactionNote,
-        'amount': amount.toStringAsFixed(2),
-      },
-    );
+    final response = await methodChannel
+        .invokeMethod<String>('startTransaction', {
+          'app': app,
+          'receiverUpiId': receiverUpiId,
+          'receiverName': receiverName,
+          'transactionRefId': transactionRefId,
+          'transactionNote': transactionNote,
+          'amount': amount.toStringAsFixed(2),
+        });
     return response;
   }
 }
