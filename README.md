@@ -28,7 +28,7 @@ To use this plugin directly from GitHub, add it to your `pubspec.yaml`:
 dependencies:
   modern_upi_plugin:
     git:
-      url: https://github.com/webdevpraveen/modern_upi_plugin.git
+      url: https://github.com/webdevpraveen/packages-modern_upi_plugin.git
 ```
 
 ## Setup (Android)

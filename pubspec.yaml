@@ -1,8 +1,8 @@
 name: modern_upi_plugin
 description: A robust Flutter plugin for Android that launches any installed UPI application (GPay, PhonePe, Paytm, etc.) directly using deep intents and captures secure payment status callbacks.
 version: 1.0.0
-homepage: https://github.com/webdevpraveen/modern_upi_plugin
-repository: https://github.com/webdevpraveen/modern_upi_plugin
+homepage: https://github.com/webdevpraveen/packages-modern_upi_plugin
+repository: https://github.com/webdevpraveen/packages-modern_upi_plugin
 
 environment:
   sdk: ^3.11.0
