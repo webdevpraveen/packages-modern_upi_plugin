@@ -1,4 +1,11 @@
 #  Modern UPI Plugin
+<div align="center">
+  [![Flutter CI](https://github.com/webdevpraveen/packages-modern_upi_plugin/actions/workflows/flutter_ci.yml/badge.svg?branch=master&style=for-the-badge)](https://github.com/webdevpraveen/packages-modern_upi_plugin/actions/workflows/flutter_ci.yml)
+  [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
+  [![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+  [![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
+  [![Null Safety](https://img.shields.io/badge/Null_Safety-121212?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev/null-safety)
+</div>
 
 A robust and modern Flutter plugin for Android that seamlessly integrates with India's Unified Payments Interface (UPI). 
 
